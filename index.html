@@ -1,0 +1,1930 @@
+<!doctype html>
+<html lang="en" class="fluid-base fifth-ratio">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Starwind is a no-build, composable CSS layout system. Ship tiny Custom Elements and ratio-driven spacing tokens straight from CDN — zero bundlers, zero config."
+        />
+        <title>Starwind — Composable Layout + Ratio Tokens</title>
+        <link
+            rel="icon"
+            href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%234a90d9'/></svg>"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind@0.3.2/starwind.core.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-header-main-footer@0.1.0/header-main-footer/starwind.layout.header-main-footer.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-sticky@0.1.0/sticky/starwind.layout.sticky.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-centered@0.1.0/centered/starwind.layout.centered.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-region@0.1.0/region/starwind.layout.region.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-stacked@0.1.0/stacked/starwind.layout.stacked.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-clustered@0.1.0/clustered/starwind.layout.clustered.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-switching@0.1.0/switching/starwind.layout.switching.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-fluid-grid@0.1.1/fluid-grid/starwind.layout.fluid-grid.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-side-scrolling@0.1.0/side-scrolling/starwind.layout.side-scrolling.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-aspect-ratio@0.1.1/aspect-ratio/starwind.layout.aspect-ratio.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-overlay@0.2.0/overlay/starwind.layout.overlay.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-icon-text@0.1.0/icon-text/starwind.layout.icon-text.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@star-this/starwind-quad@0.1.0/quad/starwind.layout.quad.min.css"
+        />
+
+        <style>
+            @layer starwind.tokens {
+                :where(.major-second-ratio) {
+                    --sw-ratio: 1.125;
+                }
+                :where(
+                    .golden-ratio,
+                    .silver-ratio,
+                    .fifth-ratio,
+                    .major-second-ratio
+                ) {
+                    --_sw-r2: calc(var(--sw-ratio) * var(--sw-ratio));
+                    --_sw-r3: calc(var(--_sw-r2) * var(--sw-ratio));
+                    --_sw-r-1: calc(1 / var(--sw-ratio));
+                    --_sw-r-2: calc(1 / var(--_sw-r2));
+                    --_sw-r-3: calc(1 / var(--_sw-r3));
+                    --sw-space-tiny: calc(
+                        var(--sw-space-base) * var(--_sw-r-3)
+                    );
+                    --sw-space-xs: calc(var(--sw-space-base) * var(--_sw-r-2));
+                    --sw-space-s: calc(var(--sw-space-base) * var(--_sw-r-1));
+                    --sw-space-m: var(--sw-space-base);
+                    --sw-space-l: calc(var(--sw-space-base) * var(--sw-ratio));
+                    --sw-space-xl: calc(var(--sw-space-base) * var(--_sw-r2));
+                    --sw-space-huge: calc(var(--sw-space-base) * var(--_sw-r3));
+                    --sw-space-tiny-xs: calc(
+                        (var(--sw-space-tiny) + var(--sw-space-xs)) / 2
+                    );
+                    --sw-space-xs-s: calc(
+                        (var(--sw-space-xs) + var(--sw-space-s)) / 2
+                    );
+                    --sw-space-s-m: calc(
+                        (var(--sw-space-s) + var(--sw-space-m)) / 2
+                    );
+                    --sw-space-m-l: calc(
+                        (var(--sw-space-m) + var(--sw-space-l)) / 2
+                    );
+                    --sw-space-l-xl: calc(
+                        (var(--sw-space-l) + var(--sw-space-xl)) / 2
+                    );
+                    --sw-space-xl-huge: calc(
+                        (var(--sw-space-xl) + var(--sw-space-huge)) / 2
+                    );
+                    --sw-gap: var(--sw-space-s-m);
+                }
+                :where(.fixed-base) {
+                    --_sw-r2: calc(var(--sw-ratio) * var(--sw-ratio));
+                    --_sw-r3: calc(var(--_sw-r2) * var(--sw-ratio));
+                    --_sw-r-1: calc(1 / var(--sw-ratio));
+                    --_sw-r-2: calc(1 / var(--_sw-r2));
+                    --_sw-r-3: calc(1 / var(--_sw-r3));
+                    --sw-space-tiny: calc(
+                        var(--sw-space-base) * var(--_sw-r-3)
+                    );
+                    --sw-space-xs: calc(var(--sw-space-base) * var(--_sw-r-2));
+                    --sw-space-s: calc(var(--sw-space-base) * var(--_sw-r-1));
+                    --sw-space-m: var(--sw-space-base);
+                    --sw-space-l: calc(var(--sw-space-base) * var(--sw-ratio));
+                    --sw-space-xl: calc(var(--sw-space-base) * var(--_sw-r2));
+                    --sw-space-huge: calc(var(--sw-space-base) * var(--_sw-r3));
+                    --sw-space-tiny-xs: calc(
+                        (var(--sw-space-tiny) + var(--sw-space-xs)) / 2
+                    );
+                    --sw-space-xs-s: calc(
+                        (var(--sw-space-xs) + var(--sw-space-s)) / 2
+                    );
+                    --sw-space-s-m: calc(
+                        (var(--sw-space-s) + var(--sw-space-m)) / 2
+                    );
+                    --sw-space-m-l: calc(
+                        (var(--sw-space-m) + var(--sw-space-l)) / 2
+                    );
+                    --sw-space-l-xl: calc(
+                        (var(--sw-space-l) + var(--sw-space-xl)) / 2
+                    );
+                    --sw-space-xl-huge: calc(
+                        (var(--sw-space-xl) + var(--sw-space-huge)) / 2
+                    );
+                    --sw-gap: var(--sw-space-s-m);
+                }
+            }
+            @layer demo {
+                :root {
+                    color-scheme: light;
+                    --bp-accent: #4a90d9;
+                    --bp-accent-strong: #2e6db8;
+                    --bp-line: #8fbce6;
+                    --bp-grid: color-mix(
+                        in oklab,
+                        var(--bp-line) 18%,
+                        transparent
+                    );
+                    --bp-border: 1px dashed var(--bp-line);
+                    --bp-radius: 0;
+                    --bp-shadow: none;
+                    --bp-surface: color-mix(
+                        in oklab,
+                        Canvas 93%,
+                        var(--bp-accent) 7%
+                    );
+                    --bp-hl-border: 2.5px dashed
+                        color-mix(in oklab, CanvasText 85%, Canvas);
+                    font-family:
+                        ui-sans-serif,
+                        system-ui,
+                        -apple-system,
+                        Segoe UI,
+                        Roboto,
+                        Helvetica,
+                        Arial,
+                        "Apple Color Emoji",
+                        "Segoe UI Emoji";
+                }
+                :root.dark {
+                    color-scheme: dark;
+                    --bp-accent: #6bb3f0;
+                    --bp-accent-strong: #8ec8f6;
+                    --bp-line: #3567a0;
+                    --bp-grid: color-mix(
+                        in oklab,
+                        var(--bp-line) 22%,
+                        transparent
+                    );
+                }
+                :where(body) {
+                    background:
+                        repeating-linear-gradient(
+                            0deg,
+                            var(--bp-grid) 0 1px,
+                            transparent 1px 40px
+                        ),
+                        repeating-linear-gradient(
+                            90deg,
+                            var(--bp-grid) 0 1px,
+                            transparent 1px 40px
+                        ),
+                        Canvas;
+                }
+                :where(.mono) {
+                    font-family:
+                        ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+                        "Liberation Mono", "Courier New", monospace;
+                }
+                :where(.subtle) {
+                    opacity: 0.72;
+                }
+                :where(.measure) {
+                    max-inline-size: var(--sw-measure);
+                }
+
+                /* Default dashed borders on layout elements */
+                :where(
+                    sw-header-main-footer,
+                    sw-sticky,
+                    sw-region,
+                    sw-centered,
+                    sw-stacked,
+                    sw-clustered,
+                    sw-switching,
+                    sw-fluid-grid,
+                    sw-side-scrolling,
+                    sw-aspect-ratio,
+                    sw-icon-text
+                ) {
+                    border: var(--bp-border);
+                }
+                :where(sw-quad) {
+                    --sw-quad-border: var(--bp-border);
+                    --sw-quad-radius: 0;
+                }
+                :where(sw-overlay) {
+                    border: none;
+                }
+
+                /* ═══ Module highlight state ═══ */
+                :where(
+                    sw-header-main-footer,
+                    sw-sticky,
+                    sw-region,
+                    sw-centered,
+                    sw-stacked,
+                    sw-clustered,
+                    sw-switching,
+                    sw-fluid-grid,
+                    sw-side-scrolling,
+                    sw-aspect-ratio,
+                    sw-icon-text
+                ).sw-hl {
+                    border: var(--bp-hl-border);
+                }
+                :where(sw-quad).sw-hl {
+                    --sw-quad-border: var(--bp-hl-border);
+                }
+                :where(.icon-dot).sw-hl {
+                    background: color-mix(in oklab, CanvasText 75%, Canvas);
+                    box-shadow: 0 0 0 6px
+                        color-mix(in oklab, CanvasText 18%, transparent);
+                }
+                /* Feature cards are interactive */
+                :where([data-module]) {
+                    cursor: pointer;
+                    user-select: none;
+                    -webkit-user-select: none;
+                }
+
+                :where(.topbar) {
+                    background: color-mix(in oklab, Canvas 90%, transparent);
+                    backdrop-filter: blur(10px);
+                    border-bottom: var(--bp-border);
+                }
+                :where(.brand) {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: var(--sw-space-tiny-xs);
+                    text-decoration: none;
+                    color: inherit;
+                    font-weight: 900;
+                    letter-spacing: -0.01em;
+                }
+                :where(.logo) {
+                    inline-size: 1.05rem;
+                    block-size: 1.05rem;
+                    border-radius: 999px;
+                    background: var(--bp-accent);
+                    box-shadow: 0 0 0 6px
+                        color-mix(in oklab, var(--bp-accent) 16%, transparent);
+                }
+                :where(.pill) {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: var(--sw-space-tiny-xs);
+                    padding: var(--sw-space-tiny-xs) var(--sw-space-xs-s);
+                    border-radius: 999px;
+                    border: 1px solid
+                        color-mix(in oklab, var(--bp-accent) 30%, transparent);
+                    background: color-mix(
+                        in oklab,
+                        var(--bp-accent) 8%,
+                        Canvas
+                    );
+                    font-size: 0.92em;
+                }
+                :where(.pill.accent) {
+                    border-color: color-mix(
+                        in oklab,
+                        var(--bp-accent) 50%,
+                        transparent
+                    );
+                    background: color-mix(
+                        in oklab,
+                        var(--bp-accent) 16%,
+                        Canvas
+                    );
+                }
+                :where(.btn) {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: var(--sw-space-tiny-xs);
+                    padding: var(--sw-space-xs-s) var(--sw-space-s-m);
+                    border-radius: 14px;
+                    border: 1px solid
+                        color-mix(in oklab, var(--bp-accent) 30%, transparent);
+                    background: Canvas;
+                    color: CanvasText;
+                    text-decoration: none;
+                    font-weight: 750;
+                    box-shadow: 0 1px 0
+                        color-mix(in oklab, CanvasText 8%, transparent);
+                    transition:
+                        transform 120ms ease,
+                        box-shadow 120ms ease,
+                        background 120ms ease;
+                }
+                :where(.btn:hover) {
+                    transform: translateY(-1px);
+                    box-shadow: 0 10px 20px
+                        color-mix(in oklab, var(--bp-accent) 16%, transparent);
+                }
+                :where(.btn.primary) {
+                    background: var(--bp-accent);
+                    border-color: transparent;
+                    color: #000;
+                }
+                :where(.btn.ghost) {
+                    background: transparent;
+                }
+                :where(.mode-toggle) {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    inline-size: 2.25rem;
+                    block-size: 2.25rem;
+                    border-radius: 999px;
+                    border: 1px solid
+                        color-mix(in oklab, var(--bp-accent) 30%, transparent);
+                    background: transparent;
+                    font-size: 1.1rem;
+                    line-height: 1;
+                    transition: background 120ms ease;
+                }
+                :where(.mode-toggle:hover) {
+                    background: color-mix(
+                        in oklab,
+                        var(--bp-accent) 12%,
+                        Canvas
+                    );
+                }
+                :where(.pad) {
+                    padding: var(--sw-space-s-m);
+                }
+                :where(.pad-lg) {
+                    padding: var(--sw-space-l-xl);
+                }
+                :where(.landing h1, .landing h2, .landing h3, .landing p) {
+                    margin: 0;
+                }
+                :where(.landing h1) {
+                    font-size: clamp(2.05rem, 1.35rem + 2.6vw, 3.25rem);
+                    letter-spacing: -0.035em;
+                    line-height: 1.06;
+                }
+                :where(.landing h2) {
+                    font-size: clamp(1.35rem, 1.15rem + 1.1vw, 2rem);
+                    letter-spacing: -0.02em;
+                    line-height: 1.15;
+                }
+                :where(.hero-art) {
+                    border: var(--bp-border);
+                    overflow: clip;
+                    background:
+                        repeating-linear-gradient(
+                            0deg,
+                            var(--bp-grid) 0 1px,
+                            transparent 1px 28px
+                        ),
+                        repeating-linear-gradient(
+                            90deg,
+                            var(--bp-grid) 0 1px,
+                            transparent 1px 28px
+                        ),
+                        color-mix(in oklab, Canvas 96%, var(--bp-accent) 4%);
+                }
+                :where(.metric) {
+                    font-size: 0.92em;
+                    opacity: 0.7;
+                }
+                :where(.metric .v) {
+                    margin-block-start: var(--sw-space-tiny-xs);
+                    font-size: 1.55em;
+                    font-weight: 900;
+                    letter-spacing: -0.02em;
+                    opacity: 1;
+                }
+                :where(pre.code) {
+                    margin: 0;
+                    padding: var(--sw-space-s-m);
+                    border: var(--bp-border);
+                    background: color-mix(
+                        in oklab,
+                        var(--bp-accent) 6%,
+                        Canvas
+                    );
+                    overflow: auto;
+                }
+                :where(.scale) {
+                    --sw-inspector-mult: 4.25;
+                    display: grid;
+                    gap: var(--sw-space-tiny-xs);
+                }
+                :where(.scale-row) {
+                    display: grid;
+                    grid-template-columns: 7.25rem 1fr;
+                    align-items: center;
+                    gap: var(--sw-space-xs-s);
+                }
+                :where(.scale-label) {
+                    font-size: 0.9em;
+                    opacity: 0.72;
+                }
+                :where(.scale-swatch) {
+                    display: block;
+                    inline-size: 100%;
+                    block-size: 0.65rem;
+                    border-radius: 999px;
+                    background: color-mix(
+                        in oklab,
+                        var(--bp-accent) 10%,
+                        Canvas
+                    );
+                    border: 1px solid
+                        color-mix(in oklab, var(--bp-accent) 20%, transparent);
+                    overflow: hidden;
+                }
+                :where(.scale-swatch)::before {
+                    content: "";
+                    display: block;
+                    inline-size: min(
+                        calc(var(--_sw-step) * var(--sw-inspector-mult)),
+                        100%
+                    );
+                    block-size: 100%;
+                    border-radius: inherit;
+                    background: color-mix(
+                        in oklab,
+                        var(--bp-accent) 65%,
+                        CanvasText 10%
+                    );
+                }
+                :where(sw-overlay.modal) {
+                    position: fixed;
+                    inset: 0;
+                    z-index: var(--sw-z-modal);
+                    display: grid;
+                    place-items: center;
+                    padding: calc(var(--sw-space-m-l) + var(--sw-safe-top))
+                        calc(var(--sw-space-m-l) + var(--sw-safe-right))
+                        calc(var(--sw-space-m-l) + var(--sw-safe-bottom))
+                        calc(var(--sw-space-m-l) + var(--sw-safe-left));
+                }
+                :where(.scrim) {
+                    position: absolute;
+                    inset: 0;
+                    background: color-mix(
+                        in oklab,
+                        CanvasText 40%,
+                        transparent
+                    );
+                    cursor: pointer;
+                }
+                :where(.dialog) {
+                    position: relative;
+                    z-index: 1;
+                    inline-size: min(1020px, 100%);
+                    border: var(--bp-border);
+                    background: Canvas;
+                    overflow: clip;
+                }
+                :where(.dialog-head) {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: var(--sw-gap-ui);
+                    padding: var(--sw-space-xs-s) var(--sw-space-s-m);
+                    background: color-mix(
+                        in oklab,
+                        var(--bp-accent) 6%,
+                        Canvas
+                    );
+                    border-bottom: var(--bp-border);
+                }
+                :where(.xbtn) {
+                    inline-size: 2.75rem;
+                    block-size: 2.75rem;
+                    border-radius: 999px;
+                    border: 1px solid
+                        color-mix(in oklab, var(--bp-accent) 30%, transparent);
+                    background: Canvas;
+                    font-weight: 900;
+                    line-height: 1;
+                }
+                :where(.xbtn:hover) {
+                    background: color-mix(
+                        in oklab,
+                        var(--bp-accent) 10%,
+                        Canvas
+                    );
+                }
+                :where(.dialog-body) {
+                    padding: var(--sw-space-s-m);
+                }
+                :where(.dialog-foot) {
+                    padding: var(--sw-space-xs-s) var(--sw-space-s-m);
+                    border-top: var(--bp-border);
+                    background: color-mix(
+                        in oklab,
+                        var(--bp-accent) 4%,
+                        Canvas
+                    );
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    :where(.btn, .mode-toggle) {
+                        transition: none;
+                    }
+                }
+                :where(.icon-dot) {
+                    inline-size: 1.25rem;
+                    block-size: 1.25rem;
+                    border-radius: 999px;
+                    background: color-mix(
+                        in oklab,
+                        var(--bp-accent) 70%,
+                        Canvas
+                    );
+                    box-shadow: 0 0 0 6px
+                        color-mix(in oklab, var(--bp-accent) 16%, transparent);
+                    flex: none;
+                }
+                :where(.icon-text) {
+                    display: grid;
+                    gap: var(--sw-space-tiny-xs);
+                    min-inline-size: 0;
+                }
+                :where(.mod-name) {
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    line-height: 1.1;
+                    letter-spacing: -0.01em;
+                }
+            }
+        </style>
+        <script type="module">
+            import { defineSwHeaderMainFooter } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-header-main-footer@0.1.0/header-main-footer/starwind.layout.header-main-footer.js";
+            import { defineSwSticky } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-sticky@0.1.0/sticky/starwind.layout.sticky.js";
+            import { defineSwCentered } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-centered@0.1.0/centered/starwind.layout.centered.js";
+            import { defineSwRegion } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-region@0.1.0/region/starwind.layout.region.js";
+            import { defineSwStacked } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-stacked@0.1.0/stacked/starwind.layout.stacked.js";
+            import { defineSwClustered } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-clustered@0.1.0/clustered/starwind.layout.clustered.js";
+            import { defineSwSwitching } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-switching@0.1.0/switching/starwind.layout.switching.js";
+            import { defineSwFluidGrid } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-fluid-grid@0.1.1/fluid-grid/starwind.layout.fluid-grid.js";
+            import { defineSwSideScrolling } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-side-scrolling@0.1.0/side-scrolling/starwind.layout.side-scrolling.js";
+            import { defineSwAspectRatio } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-aspect-ratio@0.1.1/aspect-ratio/starwind.layout.aspect-ratio.js";
+            import { defineSwOverlay } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-overlay@0.2.0/overlay/starwind.layout.overlay.js";
+            import { defineSwIconText } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-icon-text@0.1.0/icon-text/starwind.layout.icon-text.js";
+            import { defineSwQuad } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-quad@0.1.0/quad/starwind.layout.quad.js";
+            defineSwHeaderMainFooter();
+            defineSwSticky();
+            defineSwCentered();
+            defineSwRegion();
+            defineSwStacked();
+            defineSwClustered();
+            defineSwSwitching();
+            defineSwFluidGrid();
+            defineSwSideScrolling();
+            defineSwAspectRatio();
+            defineSwOverlay();
+            defineSwIconText();
+            defineSwQuad();
+        </script>
+    </head>
+    <body class="landing">
+        <div data-page-root>
+            <sw-header-main-footer>
+                <header class="topbar">
+                    <sw-sticky>
+                        <sw-region pad-block="xs-s" pad-inline="s-m">
+                            <sw-centered max="72rem" gutter="s-m">
+                                <sw-clustered>
+                                    <a class="brand" href="#top"
+                                        ><span
+                                            class="logo"
+                                            aria-hidden="true"
+                                        ></span
+                                        ><span>Starwind</span></a
+                                    >
+                                    <span class="pill mono accent"
+                                        >fluid • perfect fifth (1.5)</span
+                                    >
+                                    <span style="flex: 1"></span>
+                                    <a class="btn ghost" href="#features"
+                                        >Features</a
+                                    >
+                                    <a class="btn ghost" href="#ratios"
+                                        >Ratios</a
+                                    >
+                                    <a class="btn ghost" href="#pricing"
+                                        >Pricing</a
+                                    >
+                                    <a class="btn primary" href="#get-started"
+                                        >Get started</a
+                                    >
+                                    <button
+                                        class="mode-toggle"
+                                        type="button"
+                                        id="mode-toggle"
+                                        aria-label="Toggle dark mode"
+                                        title="Toggle dark mode"
+                                    >
+                                        <span aria-hidden="true" id="mode-icon"
+                                            >&#9789;</span
+                                        >
+                                    </button>
+                                </sw-clustered>
+                            </sw-centered>
+                        </sw-region>
+                    </sw-sticky>
+                </header>
+
+                <main id="top">
+                    <!-- HERO -->
+                    <sw-region
+                        class="golden-ratio fluid-base"
+                        pad-block="xl-huge"
+                        pad-inline="s-m"
+                        bg="transparent"
+                    >
+                        <sw-centered max="72rem" gutter="s-m">
+                            <sw-switching>
+                                <sw-stacked>
+                                    <sw-clustered>
+                                        <span class="pill mono accent"
+                                            >no-build composable layout</span
+                                        >
+                                        <span class="pill mono"
+                                            >ratio-driven spacing</span
+                                        >
+                                    </sw-clustered>
+                                    <h1>
+                                        Compose layouts like Lego. Tune spacing
+                                        like music.
+                                    </h1>
+                                    <p class="measure subtle">
+                                        Starwind ships as core CSS tokens plus
+                                        tiny Custom Elements. Use one spacing
+                                        system, then switch ratios per subtree:
+                                        marketing feels spacious, dashboards
+                                        feel tight.
+                                    </p>
+                                    <sw-clustered>
+                                        <a
+                                            class="btn primary"
+                                            href="#get-started"
+                                            >Start from CDN</a
+                                        >
+                                        <button
+                                            class="btn"
+                                            type="button"
+                                            data-modal-open="#demo-modal"
+                                        >
+                                            Open demo modal
+                                        </button>
+                                        <span class="subtle"
+                                            >Inspect
+                                            <span class="mono"
+                                                >--sw-space-*</span
+                                            ></span
+                                        >
+                                    </sw-clustered>
+                                    <sw-quad pad="s-m" bg="Canvas">
+                                        <sw-stacked>
+                                            <sw-clustered>
+                                                <strong>Scale inspector</strong>
+                                                <span class="pill mono"
+                                                    >golden • tiny → huge</span
+                                                >
+                                            </sw-clustered>
+                                            <div
+                                                class="scale"
+                                                aria-label="Scale inspector"
+                                            >
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-tiny
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >tiny</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-xs
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >xs</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-s
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >s</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-m
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >m</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-l
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >l</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-xl
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >xl</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-huge
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >huge</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                            </div>
+                                        </sw-stacked>
+                                    </sw-quad>
+                                </sw-stacked>
+                                <div class="hero-art">
+                                    <sw-region pad-block="m-l" pad-inline="m-l">
+                                        <sw-centered max="44rem" gutter="s-m">
+                                            <sw-stacked>
+                                                <sw-clustered
+                                                    ><span class="pill mono"
+                                                        >layout modules</span
+                                                    ><span
+                                                        class="pill mono accent"
+                                                        >tokens inherit</span
+                                                    ></sw-clustered
+                                                >
+                                                <sw-fluid-grid>
+                                                    <sw-quad
+                                                        pad="s-m"
+                                                        bg="var(--bp-surface)"
+                                                        class="metric"
+                                                        ><div>Core</div>
+                                                        <div class="v mono">
+                                                            CSS vars
+                                                        </div></sw-quad
+                                                    >
+                                                    <sw-quad
+                                                        pad="s-m"
+                                                        bg="var(--bp-surface)"
+                                                        class="metric"
+                                                        ><div>Layout</div>
+                                                        <div class="v mono">
+                                                            elements
+                                                        </div></sw-quad
+                                                    >
+                                                    <sw-quad
+                                                        pad="s-m"
+                                                        bg="var(--bp-surface)"
+                                                        class="metric"
+                                                        ><div>Consume</div>
+                                                        <div class="v mono">
+                                                            CDN
+                                                        </div></sw-quad
+                                                    >
+                                                    <sw-quad
+                                                        pad="s-m"
+                                                        bg="var(--bp-surface)"
+                                                        class="metric"
+                                                        ><div>Build</div>
+                                                        <div class="v mono">
+                                                            none
+                                                        </div></sw-quad
+                                                    >
+                                                </sw-fluid-grid>
+                                                <sw-quad pad="s-m" bg="Canvas">
+                                                    <sw-stacked>
+                                                        <strong
+                                                            >A page that mostly
+                                                            uses
+                                                            Starwind</strong
+                                                        >
+                                                        <p
+                                                            class="subtle measure"
+                                                        >
+                                                            The layout is built
+                                                            from Starwind
+                                                            modules. The CSS
+                                                            here is just "skin":
+                                                            surfaces, buttons,
+                                                            and a tiny scale
+                                                            inspector.
+                                                        </p>
+                                                        <sw-clustered>
+                                                            <button
+                                                                class="btn primary"
+                                                                type="button"
+                                                                data-modal-open="#demo-modal"
+                                                            >
+                                                                View the modal
+                                                                demo
+                                                            </button>
+                                                            <a
+                                                                class="btn"
+                                                                href="#features"
+                                                                >Explore
+                                                                modules</a
+                                                            >
+                                                        </sw-clustered>
+                                                    </sw-stacked>
+                                                </sw-quad>
+                                            </sw-stacked>
+                                        </sw-centered>
+                                    </sw-region>
+                                </div>
+                            </sw-switching>
+                        </sw-centered>
+                    </sw-region>
+
+                    <!-- FEATURES — every Starwind module used on this page (13) -->
+                    <sw-region id="features" pad-block="l-xl" pad-inline="s-m">
+                        <sw-centered max="72rem" gutter="s-m">
+                            <sw-stacked>
+                                <sw-clustered>
+                                    <h2>Every Starwind module on this page</h2>
+                                    <span class="pill mono"
+                                        >13 modules • fluid • fifth</span
+                                    >
+                                </sw-clustered>
+                                <p class="measure subtle">
+                                    Hover or tap a module to spotlight every
+                                    instance of it on the page. Click to pin the
+                                    highlight.
+                                </p>
+                                <sw-fluid-grid>
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-header-main-footer"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-header-main-footer</strong
+                                                ><span class="subtle"
+                                                    >page skeleton: header,
+                                                    main, footer</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-sticky"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-sticky</strong
+                                                ><span class="subtle"
+                                                    >sticks its child on
+                                                    scroll</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-region"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-region</strong
+                                                ><span class="subtle"
+                                                    >section padding that scales
+                                                    with ratios</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-centered"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-centered</strong
+                                                ><span class="subtle"
+                                                    >a single, consistent
+                                                    measure</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-stacked"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-stacked</strong
+                                                ><span class="subtle"
+                                                    >vertical rhythm from your
+                                                    tokens</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-clustered"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-clustered</strong
+                                                ><span class="subtle"
+                                                    >navs, tags, button
+                                                    rows</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-switching"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-switching</strong
+                                                ><span class="subtle"
+                                                    >responsive split
+                                                    sections</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-fluid-grid"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-fluid-grid</strong
+                                                ><span class="subtle"
+                                                    >cards that wrap
+                                                    naturally</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-side-scrolling"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-side-scrolling</strong
+                                                ><span class="subtle"
+                                                    >horizontal overflow with
+                                                    snap</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-quad"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-quad</strong
+                                                ><span class="subtle"
+                                                    >box primitive: pad, border,
+                                                    bg, radius</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-overlay"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-overlay</strong
+                                                ><span class="subtle"
+                                                    >modals, drawers, and
+                                                    dialogs</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-aspect-ratio"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-aspect-ratio</strong
+                                                ><span class="subtle"
+                                                    >fixed aspect for images and
+                                                    video</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        data-module="sw-icon-text"
+                                        ><sw-icon-text
+                                            ><span
+                                                class="icon-dot"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <div class="icon-text">
+                                                <strong class="mod-name mono"
+                                                    >sw-icon-text</strong
+                                                ><span class="subtle"
+                                                    >icon + label pairs,
+                                                    aligned</span
+                                                >
+                                            </div></sw-icon-text
+                                        ></sw-quad
+                                    >
+                                </sw-fluid-grid>
+                            </sw-stacked>
+                        </sw-centered>
+                    </sw-region>
+
+                    <!-- RATIOS -->
+                    <sw-region
+                        id="ratios"
+                        class="golden-ratio fluid-base"
+                        pad-block="l-xl"
+                        pad-inline="s-m"
+                        bg="transparent"
+                    >
+                        <sw-centered max="72rem" gutter="s-m">
+                            <sw-stacked>
+                                <sw-clustered
+                                    ><h2>Switch ratios per subtree</h2>
+                                    <span class="pill mono"
+                                        >fluid • golden</span
+                                    ></sw-clustered
+                                >
+                                <p class="measure subtle">
+                                    Silver reads calm for content. Major second
+                                    tightens UI. Golden adds premium breathing
+                                    room for marketing and pricing.
+                                </p>
+                                <sw-switching>
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="silver-ratio"
+                                    >
+                                        <sw-stacked>
+                                            <sw-clustered
+                                                ><strong>Content mode</strong
+                                                ><span class="pill mono"
+                                                    >silver (1.414)</span
+                                                ></sw-clustered
+                                            >
+                                            <p class="subtle measure">
+                                                Smaller leaps than a perfect
+                                                fifth, so your rhythm feels
+                                                steady across headings,
+                                                paragraphs, and lists.
+                                            </p>
+                                            <div
+                                                class="scale"
+                                                aria-label="Scale sample"
+                                            >
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-s
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >s</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-m
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >m</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-xl
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >xl</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                            </div>
+                                        </sw-stacked>
+                                    </sw-quad>
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="fixed-base major-second-ratio"
+                                        style="--sw-space-base-fixed: 1rem"
+                                    >
+                                        <sw-stacked>
+                                            <sw-clustered
+                                                ><strong>Dense UI mode</strong
+                                                ><span class="pill mono accent"
+                                                    >fixed • major 2nd
+                                                    (1.125)</span
+                                                ></sw-clustered
+                                            >
+                                            <p class="subtle measure">
+                                                Near-linear spacing for forms,
+                                                tables, and settings. Same token
+                                                names, different ratio and base
+                                                behavior.
+                                            </p>
+                                            <div
+                                                class="scale"
+                                                aria-label="Scale sample"
+                                            >
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-s
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >s</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-m
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >m</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                                <div
+                                                    class="scale-row"
+                                                    style="
+                                                        --_sw-step: var(
+                                                            --sw-space-xl
+                                                        );
+                                                    "
+                                                >
+                                                    <span
+                                                        class="scale-label mono"
+                                                        >xl</span
+                                                    ><span
+                                                        class="scale-swatch"
+                                                    ></span>
+                                                </div>
+                                            </div>
+                                        </sw-stacked>
+                                    </sw-quad>
+                                </sw-switching>
+                            </sw-stacked>
+                        </sw-centered>
+                    </sw-region>
+
+                    <!-- TESTIMONIALS -->
+                    <sw-region pad-block="l-xl" pad-inline="s-m">
+                        <sw-centered max="72rem" gutter="s-m">
+                            <sw-stacked>
+                                <sw-clustered
+                                    ><h2>Trusted for design systems</h2>
+                                    <span class="pill mono"
+                                        >fluid • silver</span
+                                    ></sw-clustered
+                                >
+                                <sw-side-scrolling>
+                                    <sw-clustered>
+                                        <sw-quad
+                                            pad="s-m"
+                                            bg="Canvas"
+                                            style="min-inline-size: 20rem"
+                                            ><sw-stacked
+                                                ><p>
+                                                    "Switching ratios per
+                                                    section is the first time
+                                                    spacing has felt intentional
+                                                    across an app."
+                                                </p>
+                                                <span class="subtle mono"
+                                                    >— Cleopatra VII,
+                                                    Pharaoh</span
+                                                ></sw-stacked
+                                            ></sw-quad
+                                        >
+                                        <sw-quad
+                                            pad="s-m"
+                                            bg="Canvas"
+                                            style="min-inline-size: 20rem"
+                                            ><sw-stacked
+                                                ><p>
+                                                    "The layout elements are the
+                                                    star. The CSS stays tiny and
+                                                    token-driven."
+                                                </p>
+                                                <span class="subtle mono"
+                                                    >— Sun Tzu, Strategist</span
+                                                ></sw-stacked
+                                            ></sw-quad
+                                        >
+                                        <sw-quad
+                                            pad="s-m"
+                                            bg="Canvas"
+                                            style="min-inline-size: 20rem"
+                                            ><sw-stacked
+                                                ><p>
+                                                    "Major second for dense UI
+                                                    is the sweet spot: clean,
+                                                    compact, and calm."
+                                                </p>
+                                                <span class="subtle mono"
+                                                    >— Hannibal Barca,
+                                                    General</span
+                                                ></sw-stacked
+                                            ></sw-quad
+                                        >
+                                    </sw-clustered>
+                                </sw-side-scrolling>
+                            </sw-stacked>
+                        </sw-centered>
+                    </sw-region>
+
+                    <!-- PRICING -->
+                    <sw-region
+                        id="pricing"
+                        class="golden-ratio fluid-base"
+                        pad-block="l-xl"
+                        pad-inline="s-m"
+                    >
+                        <sw-centered max="72rem" gutter="s-m">
+                            <sw-stacked>
+                                <sw-clustered
+                                    ><h2>Pricing</h2>
+                                    <span class="pill mono accent"
+                                        >fluid • golden</span
+                                    ></sw-clustered
+                                >
+                                <p class="measure subtle">
+                                    Golden ratio gives pricing cards a "premium"
+                                    feel with extra breathing room—without
+                                    writing a new spacing system.
+                                </p>
+                                <sw-fluid-grid>
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                    >
+                                        <sw-stacked>
+                                            <sw-clustered
+                                                ><strong>Starter</strong
+                                                ><span class="pill mono"
+                                                    >$9</span
+                                                ></sw-clustered
+                                            >
+                                            <p class="subtle">
+                                                Great for prototypes and small
+                                                sites.
+                                            </p>
+                                            <sw-clustered
+                                                ><a
+                                                    class="btn"
+                                                    href="#get-started"
+                                                    >Choose Starter</a
+                                                ><button
+                                                    class="btn ghost"
+                                                    type="button"
+                                                    data-modal-open="#demo-modal"
+                                                >
+                                                    See demo
+                                                </button></sw-clustered
+                                            >
+                                        </sw-stacked>
+                                    </sw-quad>
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                        border-inline="2px dashed var(--bp-accent)"
+                                        border-block="2px dashed var(--bp-accent)"
+                                    >
+                                        <sw-stacked>
+                                            <sw-clustered
+                                                ><strong>Team</strong
+                                                ><span class="pill mono accent"
+                                                    >$29</span
+                                                ></sw-clustered
+                                            >
+                                            <p class="subtle">
+                                                Best for product teams and
+                                                dashboards.
+                                            </p>
+                                            <a
+                                                class="btn primary"
+                                                href="#get-started"
+                                                >Choose Team</a
+                                            >
+                                        </sw-stacked>
+                                    </sw-quad>
+                                    <sw-quad
+                                        pad="s-m"
+                                        bg="Canvas"
+                                        class="container-scale"
+                                    >
+                                        <sw-stacked>
+                                            <sw-clustered
+                                                ><strong>Enterprise</strong
+                                                ><span class="pill mono"
+                                                    >SLA</span
+                                                ></sw-clustered
+                                            >
+                                            <p class="subtle">
+                                                Support, integration, and scale.
+                                            </p>
+                                            <a class="btn" href="#get-started"
+                                                >Contact sales</a
+                                            >
+                                        </sw-stacked>
+                                    </sw-quad>
+                                </sw-fluid-grid>
+                            </sw-stacked>
+                        </sw-centered>
+                    </sw-region>
+
+                    <!-- GET STARTED -->
+                    <sw-region
+                        id="get-started"
+                        class="fixed-base major-second-ratio"
+                        pad-block="xl-huge"
+                        pad-inline="s-m"
+                        bg="transparent"
+                    >
+                        <sw-centered
+                            max="72rem"
+                            gutter="s-m"
+                            style="--sw-space-base-fixed: 1rem"
+                        >
+                            <sw-quad pad="l-xl" bg="Canvas">
+                                <sw-stacked>
+                                    <sw-clustered
+                                        ><h2>Get started (CDN)</h2>
+                                        <span class="pill mono accent"
+                                            >fixed • major 2nd</span
+                                        ></sw-clustered
+                                    >
+                                    <p class="measure subtle">
+                                        Import only what you use. No build tools
+                                        required for consumers—just HTML and ES
+                                        modules.
+                                    </p>
+                                    <pre
+                                        class="code mono"
+                                    ><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@star-this/starwind-stacked@0.1.0/stacked/starwind.layout.stacked.min.css"&gt;
+&lt;script type="module"&gt;
+  import { defineSwStacked } from "https://cdn.jsdelivr.net/npm/@star-this/starwind-stacked@0.1.0/stacked/starwind.layout.stacked.js";
+  defineSwStacked();
+&lt;/script&gt;</code></pre>
+                                    <sw-clustered>
+                                        <button
+                                            class="btn primary"
+                                            type="button"
+                                            data-modal-open="#demo-modal"
+                                        >
+                                            Open the demo modal
+                                        </button>
+                                        <a class="btn" href="#top"
+                                            >Back to top</a
+                                        >
+                                        <span class="subtle"
+                                            >Close with
+                                            <span class="mono">ESC</span></span
+                                        >
+                                    </sw-clustered>
+                                </sw-stacked>
+                            </sw-quad>
+                        </sw-centered>
+                    </sw-region>
+                </main>
+
+                <footer>
+                    <sw-region pad-block="m-l" pad-inline="s-m">
+                        <sw-centered max="72rem" gutter="s-m">
+                            <sw-quad pad="s-m" bg="Canvas">
+                                <sw-clustered>
+                                    <span class="subtle"
+                                        >Starwind landing page demo</span
+                                    >
+                                    <span class="pill mono"
+                                        >try: .golden-ratio • .silver-ratio •
+                                        .major-second-ratio • .fixed-base</span
+                                    >
+                                    <span style="flex: 1"></span>
+                                    <a class="btn" href="#top">Back to top</a>
+                                </sw-clustered>
+                            </sw-quad>
+                        </sw-centered>
+                    </sw-region>
+                </footer>
+            </sw-header-main-footer>
+        </div>
+
+        <template id="demo-modal-template">
+            <div class="scrim" data-modal-close aria-hidden="true"></div>
+            <section
+                class="dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="demo-title"
+            >
+                <header class="dialog-head">
+                    <div style="display: grid; gap: var(--sw-space-tiny-xs)">
+                        <strong id="demo-title">Overlay + Aspect-Ratio</strong>
+                        <span class="subtle mono"
+                            >Click outside, press ESC, or use Cancel</span
+                        >
+                    </div>
+                    <button
+                        class="xbtn"
+                        type="button"
+                        data-modal-close
+                        aria-label="Close dialog"
+                        data-modal-initial-focus
+                    >
+                        ×
+                    </button>
+                </header>
+                <div class="dialog-body">
+                    <sw-stacked>
+                        <sw-aspect-ratio style="--sw-aspect-ratio: 16 / 9">
+                            <iframe
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&enablejsapi=1"
+                                title="Demo video"
+                                frameborder="0"
+                                allow="
+                                    accelerometer;
+                                    autoplay;
+                                    clipboard-write;
+                                    encrypted-media;
+                                    gyroscope;
+                                    picture-in-picture;
+                                "
+                                allowfullscreen
+                                style="
+                                    position: absolute;
+                                    inset: 0;
+                                    inline-size: 100%;
+                                    block-size: 100%;
+                                "
+                            ></iframe>
+                        </sw-aspect-ratio>
+                        <sw-quad pad="s-m" bg="var(--bp-surface)">
+                            <sw-stacked>
+                                <sw-clustered
+                                    ><span class="pill mono accent"
+                                        >This is a real modal</span
+                                    ><span class="pill mono"
+                                        >focus is trapped</span
+                                    ></sw-clustered
+                                >
+                                <p class="subtle measure">
+                                    The modal uses your Starwind overlay +
+                                    aspect-ratio modules, plus a tiny controller
+                                    for open/close, ESC, and focus management.
+                                </p>
+                            </sw-stacked>
+                        </sw-quad>
+                    </sw-stacked>
+                </div>
+                <footer class="dialog-foot">
+                    <sw-clustered>
+                        <span class="subtle"
+                            >Next: add a "copy snippet" button.</span
+                        >
+                        <span style="flex: 1"></span>
+                        <button
+                            class="btn ghost"
+                            type="button"
+                            data-modal-close
+                        >
+                            Cancel
+                        </button>
+                        <button class="btn" type="button" data-modal-close>
+                            Close
+                        </button>
+                    </sw-clustered>
+                </footer>
+            </section>
+        </template>
+        <sw-overlay id="demo-modal" class="modal" hidden></sw-overlay>
+
+        <script>
+            (() => {
+                const root = document.documentElement;
+                const pageRoot = document.querySelector("[data-page-root]");
+                let lastFocus = null;
+
+                /* ── Dark mode toggle ── */
+                const toggle = document.getElementById("mode-toggle");
+                const icon = document.getElementById("mode-icon");
+                function applyMode(dark) {
+                    root.classList.toggle("dark", dark);
+                    if (icon) icon.textContent = dark ? "\u2600" : "\u263D";
+                    if (toggle)
+                        toggle.setAttribute(
+                            "aria-label",
+                            dark
+                                ? "Switch to light mode"
+                                : "Switch to dark mode",
+                        );
+                    try {
+                        localStorage.setItem(
+                            "sw-mode",
+                            dark ? "dark" : "light",
+                        );
+                    } catch (_) {}
+                }
+                try {
+                    const stored = localStorage.getItem("sw-mode");
+                    if (stored === "dark") applyMode(true);
+                    else if (stored === "light") applyMode(false);
+                    else if (matchMedia("(prefers-color-scheme: dark)").matches)
+                        applyMode(true);
+                    else applyMode(false);
+                } catch (_) {
+                    applyMode(false);
+                }
+                if (toggle)
+                    toggle.addEventListener("click", () => {
+                        applyMode(!root.classList.contains("dark"));
+                    });
+
+                /* ── Module highlight ── */
+                const pinned = new Set();
+                const HL = "sw-hl";
+
+                function setHighlight(tagName, on) {
+                    document
+                        .querySelectorAll(tagName)
+                        .forEach((el) => el.classList.toggle(HL, on));
+                }
+
+                function setDot(card, on) {
+                    const dot = card.querySelector(".icon-dot");
+                    if (dot) dot.classList.toggle(HL, on);
+                }
+
+                document.querySelectorAll("[data-module]").forEach((card) => {
+                    const mod = card.dataset.module;
+
+                    card.addEventListener("pointerenter", () => {
+                        if (!pinned.has(mod)) {
+                            setHighlight(mod, true);
+                            setDot(card, true);
+                        }
+                    });
+
+                    card.addEventListener("pointerleave", () => {
+                        if (!pinned.has(mod)) {
+                            setHighlight(mod, false);
+                            setDot(card, false);
+                        }
+                    });
+
+                    card.addEventListener("click", (e) => {
+                        /* Don't interfere with buttons/links inside the card */
+                        if (e.target.closest("a, button")) return;
+
+                        if (pinned.has(mod)) {
+                            pinned.delete(mod);
+                            setHighlight(mod, false);
+                            setDot(card, false);
+                        } else {
+                            pinned.add(mod);
+                            setHighlight(mod, true);
+                            setDot(card, true);
+                        }
+                    });
+                });
+
+                /* ── Modal helpers ── */
+                function getFocusable(c) {
+                    return Array.from(
+                        c.querySelectorAll(
+                            [
+                                "a[href]",
+                                "button",
+                                "input",
+                                "select",
+                                "textarea",
+                                "[tabindex]:not([tabindex='-1'])",
+                            ].join(","),
+                        ),
+                    ).filter(
+                        (el) =>
+                            !el.hasAttribute("disabled") &&
+                            el.getAttribute("aria-hidden") !== "true",
+                    );
+                }
+                function setPageInert(v) {
+                    if (!pageRoot) return;
+                    if ("inert" in pageRoot) pageRoot.inert = v;
+                    if (v) pageRoot.setAttribute("aria-hidden", "true");
+                    else pageRoot.removeAttribute("aria-hidden");
+                }
+                function ensureModalContent(m) {
+                    if (m.childNodes.length > 0) return;
+                    const t = document.getElementById("demo-modal-template");
+                    if (!t) return;
+                    m.appendChild(t.content.cloneNode(true));
+                }
+                function ytCommand(m, cmd) {
+                    const f = m.querySelector("iframe");
+                    if (f)
+                        f.contentWindow.postMessage(
+                            JSON.stringify({
+                                event: "command",
+                                func: cmd,
+                                args: [],
+                            }),
+                            "*",
+                        );
+                }
+                function openModal(m, o) {
+                    ensureModalContent(m);
+                    lastFocus = o ?? document.activeElement;
+                    m.hidden = false;
+                    m.setAttribute("data-open", "true");
+                    root.style.overflow = "hidden";
+                    setPageInert(true);
+                    ytCommand(m, "playVideo");
+                    const t =
+                        m.querySelector("[data-modal-initial-focus]") ??
+                        getFocusable(m)[0];
+                    if (t) t.focus();
+                }
+                function closeModal(m) {
+                    ytCommand(m, "pauseVideo");
+                    m.hidden = true;
+                    m.removeAttribute("data-open");
+                    root.style.overflow = "";
+                    setPageInert(false);
+                    if (lastFocus && typeof lastFocus.focus === "function")
+                        lastFocus.focus();
+                    lastFocus = null;
+                }
+                document.addEventListener(
+                    "click",
+                    (e) => {
+                        const path = e.composedPath();
+                        const mo = document.querySelector(
+                            "sw-overlay[data-open]",
+                        );
+                        const closer = path.find(
+                            (n) =>
+                                n instanceof Element &&
+                                n.matches("[data-modal-close]"),
+                        );
+                        if (mo) {
+                            if (closer) {
+                                e.preventDefault();
+                                closeModal(mo);
+                            }
+                            return;
+                        }
+                        const opener = path.find(
+                            (n) =>
+                                n instanceof Element &&
+                                n.matches("[data-modal-open]"),
+                        );
+                        if (opener) {
+                            const sel = opener.getAttribute("data-modal-open");
+                            const modal = sel
+                                ? document.querySelector(sel)
+                                : null;
+                            if (modal) openModal(modal, opener);
+                        }
+                    },
+                    true,
+                );
+                document.addEventListener(
+                    "keydown",
+                    (e) => {
+                        const modal = document.querySelector(
+                            "sw-overlay[data-open]",
+                        );
+                        if (!modal) return;
+                        if (e.key === "Escape") {
+                            e.preventDefault();
+                            closeModal(modal);
+                            return;
+                        }
+                        if (e.key !== "Tab") return;
+                        const items = getFocusable(modal);
+                        if (items.length === 0) return;
+                        const first = items[0],
+                            last = items[items.length - 1],
+                            active = document.activeElement;
+                        if (e.shiftKey && active === first) {
+                            e.preventDefault();
+                            last.focus();
+                        } else if (!e.shiftKey && active === last) {
+                            e.preventDefault();
+                            first.focus();
+                        }
+                    },
+                    true,
+                );
+            })();
+        </script>
+    </body>
+</html>
